@@ -1,23 +1,20 @@
 # Developing with Docker
-This demo app shows a simple user profile app set up docker compose file.
+This demo app shows a simple user profile app that has been dockerised and used to build an image
 
 
 ## Technologies
 - Docker
 - Node.js
-- MongoDB (docker)
-- MongoExpress (docker)
 
 
-Step 1: Start app
+Step 1: Build image
 
-    docker-compose -f mongo.yaml up
+    docker build -t my-app:1.0 .
 
-Step 2: in mongo-express ui (localhost:8081) create user-accounts, and add collection users
-Step 3: start node 
+Step 2.1: Run image
 
-    node start
+    docker run my-app:1.0
 
-Step 4: access node
+Step 2.2: Or Run image in debug
     
-    http://localhost:8080  
+    docker exec -it <id> /bin/bash

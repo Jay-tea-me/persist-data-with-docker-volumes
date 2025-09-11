@@ -36,7 +36,7 @@ let collectionName = "users";
 app.get('/get-profile', async function (req, res) {
   let client;
   try {
-    client = await MongoClient.connect(mongoUrlLocal, mongoClientOptions);
+    client = await MongoClient.connect(mongoUrlDockerCompose, mongoClientOptions);
     console.log("Connected to database");
     const db = client.db(databaseName);
     const myquery = { userid: 1 };
@@ -64,7 +64,7 @@ app.post('/update-profile', async function (req, res) {
   let client;
   
   try {
-    client = await MongoClient.connect(mongoUrlLocal, mongoClientOptions);
+    client = await MongoClient.connect(mongoUrlDockerCompose, mongoClientOptions);
     console.log("connected to database")
     let db = client.db(databaseName);
     userObj['userid'] = 1;
